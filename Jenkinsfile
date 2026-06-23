@@ -11,6 +11,23 @@ stage('Determine splits') {
         splits = splitTests parallelism: count(2), generateInclusions: true, estimateTestsFromFiles: true
     }
 }
+
+stage('Docker BnP') {
+    steps {
+        container('kaniko') {
+            sh '''
+                /kaniko/executor \
+                  -f `pwd`/Dockerfile \
+                  -c `pwd` \
+                  --insecure \
+                  --skip-tls-verify \
+                  --cache=true \
+                  --destination=docker.io/xxxxxx/dsodemo
+            '''
+        }
+    }
+}
+
 stage('Tests') {
     def branches = [:]
     branches['failFast'] = true

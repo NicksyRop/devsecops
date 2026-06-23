@@ -22,7 +22,7 @@ stage('Docker BnP') {
                   --insecure \
                   --skip-tls-verify \
                   --cache=true \
-                  --destination=docker.io/xxxxxx/dsodemo
+                  --destination=docker.io/nicksykipkorir/dsodemo
             '''
         }
     }
